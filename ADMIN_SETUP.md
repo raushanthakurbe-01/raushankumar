@@ -4,14 +4,14 @@ The admin dashboard is available at `/admin.html`. It stores portfolio content a
 
 ## One-time setup
 
-1. In GitHub, create a **fine-grained personal access token** limited to the `raushanportfolio` repository. Grant **Contents: Read and write**. Keep the token private.
+1. In GitHub, create a **fine-grained personal access token** limited to the `raushankumar` repository. Grant **Contents: Read and write**. Keep the token private.
 2. In the Vercel project, open **Settings → Environment Variables** and add these values for Production:
 
    - `ADMIN_PASSWORD`: a strong password used only for this dashboard.
    - `ADMIN_SESSION_SECRET`: a random secret with at least 32 characters. Generate one locally with `node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"`.
    - `GITHUB_TOKEN`: the fine-grained GitHub token from step 1.
    - `GITHUB_OWNER`: `raushanthakurbe-01`
-   - `GITHUB_REPO`: `raushanportfolio`
+   - `GITHUB_REPO`: `raushankumar`
    - `GITHUB_BRANCH`: `main`
 
 3. Push/deploy the admin files and `content.json` to `main`, then redeploy the Vercel project so it receives the environment variables.
