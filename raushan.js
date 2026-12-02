@@ -139,7 +139,7 @@ window.addEventListener("scroll", () => {
 const dynamicTitleElement = document.getElementById("dynamicTitle");
 
 if (dynamicTitleElement) {
-    const developerRoles = [
+    let developerRoles = [
         "Full Stack Web Developer",
         "Python Developer",
         "AI/ML Enthusiast",
@@ -161,6 +161,22 @@ if (dynamicTitleElement) {
     let isErasing = false;
     let timerId   = null;
     let isPaused  = false;
+
+    window.addEventListener("portfolio-content", event => {
+        const roles = event.detail?.hero?.roles;
+        if (!Array.isArray(roles) || !roles.length) return;
+        developerRoles = roles.map(role => String(role).trim()).filter(Boolean);
+        if (!developerRoles.length) return;
+        roleIndex = 0;
+        charIndex = 0;
+        isErasing = false;
+        if (timerId) clearTimeout(timerId);
+        timerId = null;
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        dynamicTitleElement.textContent = reduceMotion ? developerRoles[0] : "";
+        updateAriaLabel(developerRoles[0]);
+        if (!reduceMotion && !document.hidden) startTypewriter();
+    });
 
     function updateAriaLabel(text) {
         if (titleContainer) {
@@ -457,10 +473,9 @@ function renderCertificate(certKey) {
     certificateModal.setAttribute("aria-hidden", "false");
 }
 
-document.querySelectorAll(".certificate-card").forEach(card => {
-    card.addEventListener("click", () => {
-        renderCertificate(card.dataset.cert);
-    });
+document.querySelector(".certificate-grid").addEventListener("click", event => {
+    const card = event.target.closest(".certificate-card");
+    if (card) renderCertificate(card.dataset.cert);
 });
 
 closeCertificateModal.addEventListener("click", () => {
@@ -922,16 +937,6 @@ async function loadPublicContactConfig() {
         const config = await response.json();
         chatIsConfigured = config.aiConfigured === true;
         setChatSetupState(chatIsConfigured);
-
-        if (config.whatsappPhone) {
-            const url = makeWhatsAppUrl(config.whatsappPhone, config.whatsappMessage || "");
-            setOptionalContactLink(document.getElementById("whatsappAction"), url);
-            setOptionalContactLink(document.getElementById("contactWhatsApp"), url);
-        }
-        if (config.instagramUrl) {
-            setOptionalContactLink(document.getElementById("instagramAction"), config.instagramUrl);
-            setOptionalContactLink(document.getElementById("contactInstagram"), config.instagramUrl);
-        }
     } catch {
         setChatSetupState(false);
     }
@@ -1006,6 +1011,191 @@ document.addEventListener("keydown", event => {
 
 initDefaultContactLinks();
 loadPublicContactConfig();
+
+// The published JSON file is the single source managed by the admin dashboard.
+const htmlText = (tag, className, value) => {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    element.textContent = value ?? "";
+    return element;
+};
+
+function setExternalHref(selector, url) {
+    if (!url) return;
+    document.querySelectorAll(selector).forEach(link => {
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+    });
+}
+
+function renderProjectCards(projects) {
+    const container = document.querySelector(".projects-container");
+    if (!container || !Array.isArray(projects)) return;
+    container.replaceChildren();
+    projects.forEach(project => {
+        const card = htmlText("article", "project-card", "");
+        const icon = htmlText("div", "project-icon", "");
+        const iconElement = document.createElement("i");
+        iconElement.className = project.icon || "fas fa-code";
+        icon.append(iconElement);
+        const body = htmlText("div", "project-content", "");
+        body.append(htmlText("h3", "", project.title), htmlText("p", "", project.description));
+        const tags = htmlText("div", "project-tech", "");
+        (project.tech || []).forEach(tag => tags.append(htmlText("span", "", tag)));
+        body.append(tags);
+        const links = htmlText("div", "project-links", "");
+        if (project.demoUrl) {
+            const demo = htmlText("a", "", ""); demo.href = project.demoUrl; demo.target = "_blank"; demo.rel = "noopener noreferrer";
+            demo.append(htmlText("i", "fas fa-external-link-alt", ""), document.createTextNode(" Live Demo")); links.append(demo);
+        }
+        if (project.repoUrl) {
+            const repo = htmlText("a", "", ""); repo.href = project.repoUrl; repo.target = "_blank"; repo.rel = "noopener noreferrer";
+            repo.append(htmlText("i", "fab fa-github", ""), document.createTextNode(" GitHub")); links.append(repo);
+        }
+        body.append(links); card.append(icon, body); container.append(card);
+    });
+}
+
+function renderPortfolioContent(data) {
+    const hero = data.hero || {};
+    const nameParts = String(hero.name || "").trim().split(/\s+/);
+    const heroHeading = document.querySelector(".home h1");
+    if (heroHeading && nameParts.length) {
+        heroHeading.replaceChildren(document.createTextNode(`${nameParts.shift()} `));
+        const lastName = htmlText("span", "", nameParts.join(" "));
+        heroHeading.append(lastName);
+    }
+    const dynamicTitle = document.getElementById("dynamicTitle");
+    if (dynamicTitle && hero.role) dynamicTitle.textContent = hero.role;
+    const roleContainer = document.querySelector(".dynamic-title-container");
+    if (roleContainer && hero.role) roleContainer.setAttribute("aria-label", `Role: ${hero.role}`);
+    const heroDescription = document.querySelector(".home-description");
+    if (heroDescription && hero.description) heroDescription.textContent = hero.description;
+    const profileImage = document.querySelector(".profile-photo");
+    if (profileImage && hero.photo) { profileImage.src = hero.photo; profileImage.alt = `${hero.name || "Portfolio owner"} portrait`; }
+    document.querySelectorAll("#downloadCvBtn, a.btn-resume").forEach(link => {
+        link.hidden = !hero.resume;
+        if (hero.resume) {
+            link.href = hero.resume;
+            link.setAttribute("download", hero.resume.split("/").pop());
+        }
+    });
+
+    const social = data.social || {};
+    setExternalHref('a[href^="https://wa.me/"]', social.whatsapp);
+    setExternalHref('a[href^="https://www.instagram.com/"]', social.instagram);
+    setExternalHref('a[href^="https://www.linkedin.com/"]', social.linkedin);
+    setExternalHref('a[href^="https://github.com/"]:not([href*="?tab=repositories"])', social.github);
+    const repositoryExplore = document.querySelector('a[href*="?tab=repositories"]');
+    if (repositoryExplore && social.github) repositoryExplore.href = `${social.github.replace(/\/$/, "")}?tab=repositories`;
+    if (social.email) document.querySelectorAll('a[href^="mailto:"]').forEach(link => { link.href = `mailto:${social.email}`; });
+
+    const about = data.about || {};
+    const aboutCard = document.querySelector(".about-card");
+    if (aboutCard) {
+        const title = aboutCard.querySelector("h3"); const description = aboutCard.querySelector("p");
+        if (title) title.textContent = about.cardTitle || "";
+        if (description) description.textContent = about.cardDescription || "";
+    }
+    const aboutContent = document.querySelector(".about-content");
+    if (aboutContent) {
+        const heading = aboutContent.querySelector("h3");
+        if (heading) heading.textContent = about.heading || "";
+        const paragraphs = aboutContent.querySelectorAll(":scope > p");
+        (about.paragraphs || []).forEach((text, index) => { if (paragraphs[index]) paragraphs[index].textContent = text; });
+        paragraphs.forEach((paragraph, index) => { if (index >= (about.paragraphs || []).length) paragraph.remove(); });
+        const facts = aboutContent.querySelector(".about-info");
+        if (facts) {
+            facts.replaceChildren();
+            (about.facts || []).forEach(fact => {
+                const row = htmlText("div", "", ""); row.append(htmlText("strong", "", `${fact.label}:`), htmlText("span", "", fact.value)); facts.append(row);
+            });
+        }
+    }
+
+    const serviceContainer = document.querySelector(".services-container");
+    if (serviceContainer && Array.isArray(data.services)) {
+        serviceContainer.replaceChildren();
+        data.services.forEach(service => {
+            const card = htmlText("article", "service-card", "");
+            const iconBox = htmlText("div", "service-icon", ""); const icon = htmlText("i", service.icon || "fas fa-star", ""); iconBox.append(icon);
+            card.append(iconBox, htmlText("h3", "", service.title), htmlText("p", "", service.description));
+            const features = htmlText("ul", "service-features", "");
+            (service.features || []).forEach(feature => { const li = htmlText("li", "", ""); li.append(htmlText("i", "fas fa-check", ""), document.createTextNode(` ${feature}`)); features.append(li); });
+            card.append(features); serviceContainer.append(card);
+        });
+    }
+
+    const skillContainer = document.querySelector(".skills-container");
+    if (skillContainer && Array.isArray(data.skills)) {
+        skillContainer.replaceChildren();
+        data.skills.forEach(skill => {
+            const card = htmlText("article", "skill-card", "");
+            const icon = htmlText("i", skill.icon || "fas fa-star", "");
+            const heading = htmlText("h3", "", skill.title); const description = htmlText("p", "", skill.description);
+            const bar = htmlText("div", "skill-bar", ""); const fill = htmlText("span", "", "");
+            fill.style.width = `${Math.max(0, Math.min(100, Number(skill.level) || 0))}%`;
+            bar.append(fill); card.append(icon, heading, description, bar); skillContainer.append(card);
+        });
+    }
+
+    renderProjectCards(data.projects);
+    const education = document.querySelector(".timeline");
+    if (education && Array.isArray(data.education)) {
+        education.replaceChildren();
+        data.education.forEach(item => {
+            const card = htmlText("article", "timeline-item", ""); const iconBox = htmlText("div", "timeline-icon", "");
+            iconBox.append(htmlText("i", item.icon || "fas fa-graduation-cap", ""));
+            const body = htmlText("div", "timeline-content", "");
+            body.append(htmlText("span", "", item.level), htmlText("h3", "", item.title), htmlText("h4", "", item.institution), htmlText("p", "", item.description));
+            card.append(iconBox, body); education.append(card);
+        });
+    }
+    const certificates = document.querySelector(".certificate-grid");
+    if (certificates && Array.isArray(data.certificates)) {
+        certificates.replaceChildren();
+        Object.keys(certificateData).forEach(key => { if (!(data.certificates || []).some(cert => cert.key === key)) delete certificateData[key]; });
+        data.certificates.forEach(cert => {
+            const card = htmlText("button", "certificate-card", ""); card.type = "button"; card.dataset.cert = cert.key;
+            const iconBox = htmlText("div", "certificate-icon", ""); iconBox.append(htmlText("i", cert.icon || "fas fa-certificate", ""));
+            const body = htmlText("div", "certificate-info", ""); body.append(htmlText("span", "certificate-tag", cert.issuer), htmlText("h3", "", cert.title), htmlText("p", "", cert.description));
+            card.append(iconBox, body); certificates.append(card);
+            certificateData[cert.key] = { brand: cert.issuer, course: cert.title, title: cert.title, code: "", date: "", label: "Certificate of Completion", instructor: "", details: String(cert.description || "").replace(/[&<>"']/g, char => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]), badge: "Certificate of Completion", signature: "", role: "" };
+        });
+    }
+
+    const contact = data.contact || {};
+    const contactInfo = document.querySelector(".contact-info");
+    if (contactInfo) {
+        const heading = contactInfo.querySelector("h3"); const paragraph = contactInfo.querySelector(":scope > p");
+        if (heading) heading.textContent = contact.heading || "";
+        if (paragraph) paragraph.textContent = contact.description || "";
+    }
+    if (social.email) {
+        const emailItem = [...document.querySelectorAll(".contact-item")].find(item => item.querySelector("h4")?.textContent.trim() === "Email");
+        if (emailItem) emailItem.querySelector("p").textContent = social.email;
+    }
+    const footerTitle = document.querySelector(".footer-content h3");
+    if (footerTitle && hero.name) { footerTitle.replaceChildren(document.createTextNode(`${hero.name.split(/\s+/)[0]}`), htmlText("span", "", ".")); }
+    const footerRole = document.querySelector(".footer-content > p");
+    if (footerRole && hero.role) footerRole.textContent = hero.role;
+
+    if (portfolioAnswers) {
+        portfolioAnswers.about.text = `${hero.name || "Raushan Kumar"} is a ${hero.role || "Full Stack Web Developer"}. ${hero.description || ""}`;
+        portfolioAnswers.projects.text = `Featured projects: ${(data.projects || []).map(project => project.title).join(", ")}.`;
+        portfolioAnswers.skills.text = `Technical skills: ${(data.skills || []).map(skill => skill.title).join(", ")}.`;
+        portfolioAnswers.services.text = `Services: ${(data.services || []).map(service => service.title).join(", ")}.`;
+        portfolioAnswers.certificates.text = `Certificates: ${(data.certificates || []).map(cert => `${cert.title} — ${cert.issuer}`).join("; ")}.`;
+        portfolioAnswers.contact.text = `You can contact ${hero.name || "Raushan"} at ${social.email || "the email address shown in the contact section"}.`;
+    }
+    window.dispatchEvent(new CustomEvent("portfolio-content", { detail: data }));
+}
+
+fetch(`/content.json?updated=${Date.now()}`, { cache: "no-store", headers: { Accept: "application/json" } })
+    .then(response => response.ok ? response.json() : Promise.reject(new Error("Portfolio content is not available.")))
+    .then(renderPortfolioContent)
+    .catch(error => console.warn("Could not load editable portfolio content:", error.message));
 
 
 // ================================

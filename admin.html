@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#0b1020">
+    <title>Portfolio Admin | Raushan Kumar</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <main class="shell">
+        <section class="login-card" id="loginPanel" aria-labelledby="loginTitle" hidden>
+            <div class="brand-mark">R<span>.</span></div>
+            <p class="eyebrow">PORTFOLIO CONTROL PANEL</p>
+            <h1 id="loginTitle">Welcome back</h1>
+            <p class="muted">Sign in to edit your portfolio.</p>
+            <form id="loginForm">
+                <label for="adminPassword">Admin password</label>
+                <input id="adminPassword" name="password" type="password" autocomplete="current-password" required>
+                <button class="button primary full" type="submit">Sign in</button>
+                <p class="status" id="loginStatus" role="status"></p>
+            </form>
+            <a class="back-link" href="/">← Back to portfolio</a>
+        </section>
+
+        <section class="dashboard" id="dashboard" hidden>
+            <header class="topbar">
+                <div class="brand-line"><div class="brand-mark small">R<span>.</span></div><div><p class="eyebrow">PORTFOLIO CONTROL PANEL</p><h1>Manage your site</h1></div></div>
+                <div class="top-actions"><span class="save-note" id="saveNote">Changes are saved to GitHub and published by Vercel.</span><a class="button ghost" href="/" target="_blank" rel="noopener">View site ↗</a><button class="button ghost" id="logoutButton" type="button">Log out</button></div>
+            </header>
+
+            <div class="layout">
+                <nav class="side-nav" id="sectionNav" aria-label="Portfolio sections"></nav>
+                <section class="editor-panel" aria-live="polite">
+                    <div class="editor-heading"><div><p class="eyebrow" id="sectionEyebrow">EDIT SECTION</p><h2 id="sectionTitle">Loading…</h2><p class="muted" id="sectionHelp"></p></div><button class="button primary" id="saveButton" type="button">Save changes</button></div>
+                    <div class="editor-content" id="editorContent"></div>
+                    <p class="status" id="editorStatus" role="status"></p>
+                </section>
+            </div>
+        </section>
+        <div class="loading" id="loadingState">Loading admin…</div>
+    </main>
+    <script src="admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "hero": {
+    "name": "Raushan Kumar",
+    "role": "Full Stack Web Developer",
+    "roles": ["Full Stack Web Developer", "Python Developer", "AI/ML Enthusiast", "Java Developer", "Frontend Developer", "Backend Developer"],
+    "description": "I design and develop modern, responsive, and user-friendly web applications using Java, Spring Boot, React, Python, MySQL, and data science-driven problem-solving to build scalable digital solutions.",
+    "photo": "IMG_5060.JPG",
+    "resume": ""
+  },
+  "social": {
+    "email": "raushanthakur.be@gmail.com",
+    "whatsapp": "https://wa.me/919905552535?text=Hi%20Raushan%2C%20I%20saw%20your%20portfolio!",
+    "instagram": "https://www.instagram.com/raushann_10?srtk=cHNjYnY3djRpaGY%3D&utm_source=qr",
+    "linkedin": "https://www.linkedin.com/in/raushan-kumar-5b362a270/",
+    "github": "https://github.com/raushanthakurbe-01"
+  },
+  "about": {
+    "cardTitle": "Full Stack Developer",
+    "cardDescription": "Building modern web applications",
+    "heading": "I'm Raushan Kumar",
+    "paragraphs": [
+      "I am a motivated and detail-oriented Full Stack Web Developer with a strong interest in building scalable, modern, and user-focused digital products.",
+      "Currently pursuing my MCA from Dev Bhoomi Uttarakhand University, I have developed a solid foundation in Java, Spring Boot, React, Python, MySQL, and modern web development practices. I enjoy turning ideas into practical, high-impact applications that are both functional and visually engaging.",
+      "My focus is to continuously learn emerging technologies, strengthen my technical skills, and contribute to impactful projects with clean architecture, efficient code, and a user-first approach."
+    ],
+    "facts": [
+      { "label": "Name", "value": "Raushan Kumar" },
+      { "label": "Email", "value": "raushanthakur.be@gmail.com" },
+      { "label": "Education", "value": "MCA" },
+      { "label": "Role", "value": "Full Stack Developer" }
+    ]
+  },
+  "services": [
+    { "icon": "fas fa-layer-group", "title": "Full Stack Web Apps", "description": "End-to-end web applications with modern frontend (React) and resilient backend (Java, Spring Boot, Node.js).", "features": ["Responsive UI/UX Design", "Secure JWT Authentication", "Scalable Architecture"] },
+    { "icon": "fas fa-server", "title": "Backend & REST APIs", "description": "High-performance server architecture, robust RESTful APIs, microservices, and seamless third-party integrations.", "features": ["Spring Boot & Express", "API Rate Limiting & Auth", "Optimized Response Times"] },
+    { "icon": "fas fa-database", "title": "Database & Architecture", "description": "Relational & document database modeling, advanced query optimization, indexing, and scalable cloud deployments.", "features": ["MySQL & MongoDB", "Schema Normalization", "Data Security & Integrity"] },
+    { "icon": "fas fa-brain", "title": "AI/ML Integration", "description": "Smart automation, predictive machine learning models in Python, prompt engineering, and intelligent AI features.", "features": ["Python & Scikit-Learn", "Generative AI & Prompts", "Data Analytics & Insights"] }
+  ],
+  "skills": [
+    { "icon": "fab fa-java", "title": "Java", "description": "Core Java & Object-Oriented Programming", "level": 85 },
+    { "icon": "fas fa-leaf", "title": "Spring Boot", "description": "REST APIs & Backend Development", "level": 80 },
+    { "icon": "fab fa-react", "title": "React", "description": "Modern Frontend Development", "level": 75 },
+    { "icon": "fab fa-python", "title": "Python", "description": "Programming & Problem Solving", "level": 75 },
+    { "icon": "fas fa-database", "title": "MySQL", "description": "Database Design & SQL", "level": 80 },
+    { "icon": "fas fa-server", "title": "MongoDB", "description": "NoSQL Database Design & Data Modeling", "level": 72 },
+    { "icon": "fab fa-node-js", "title": "Node.js", "description": "Backend Runtime & Server-Side Logic", "level": 74 },
+    { "icon": "fas fa-cubes", "title": "Express.js", "description": "REST APIs & Middleware Development", "level": 70 },
+    { "icon": "fab fa-git-alt", "title": "Git", "description": "Version Control & Code Collaboration", "level": 78 },
+    { "icon": "fab fa-github", "title": "GitHub", "description": "Code Hosting & Project Management", "level": 80 },
+    { "icon": "fas fa-code", "title": "Full Stack", "description": "Frontend + Backend Development", "level": 80 }
+  ],
+  "projects": [
+    { "icon": "fas fa-warehouse", "title": "Manbhawan Steel", "description": "A complete steel almirah e-commerce and service management website with product catalog, customer ordering and admin management.", "tech": ["Java", "Spring Boot", "React", "MySQL"], "demoUrl": "", "repoUrl": "https://github.com/raushanthakurbe-01" },
+    { "icon": "fas fa-shopping-cart", "title": "E-Commerce Website", "description": "Responsive e-commerce website with product listing, shopping cart and modern user interface.", "tech": ["HTML", "CSS", "JavaScript"], "demoUrl": "", "repoUrl": "https://github.com/raushanthakurbe-01" },
+    { "icon": "fas fa-brain", "title": "AI & Customer Analytics", "description": "Intelligent data analytics dashboard utilizing NLP, Python, and machine learning models for customer feedback and sentiment insights.", "tech": ["Python", "Machine Learning", "Pandas", "NLP"], "demoUrl": "", "repoUrl": "https://github.com/raushanthakurbe-01" },
+    { "icon": "fas fa-database", "title": "Database Management", "description": "SQL-based database project covering table creation, modification, data management and queries.", "tech": ["MySQL", "SQL"], "demoUrl": "", "repoUrl": "https://github.com/raushanthakurbe-01" }
+  ],
+  "education": [
+    { "icon": "fas fa-school", "level": "Intermediate", "title": "ISC (PCM)", "institution": "G A Inter School, Hajipur, Vaishali", "description": "BSEB • 69% marks" },
+    { "icon": "fas fa-university", "level": "Graduation", "title": "Bachelor of Computer Applications", "institution": "BBRU", "description": "Bachelor of Computer Applications" },
+    { "icon": "fas fa-graduation-cap", "level": "Currently Pursuing", "title": "Master of Computer Applications", "institution": "Dev Bhoomi Uttarakhand University", "description": "MCA" }
+  ],
+  "certificates": [
+    { "key": "simplilearn", "icon": "fas fa-certificate", "issuer": "Simplilearn", "title": "Machine Learning Using Python", "description": "Completed on 27th September 2026. Certificate Code: 10793076." },
+    { "key": "forage", "icon": "fas fa-laptop-code", "issuer": "Forage", "title": "GenAI Powered Data Analytics Job Simulation", "description": "Completed on 25th September 2026. Certification of completion for analytics and AI-driven work simulation." },
+    { "key": "udemy", "icon": "fas fa-graduation-cap", "issuer": "Udemy", "title": "The Complete Prompt Engineering for AI Bootcamp (2026)", "description": "Completed on 16th September 2026. Length: 18 total hours. Instructor: Mike Taylor, James Phoenix." }
+  ],
+  "contact": {
+    "heading": "Let's work together!",
+    "description": "Have a project or opportunity? Feel free to contact me. I would love to connect with you."
+  }
+}
